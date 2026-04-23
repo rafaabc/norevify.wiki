@@ -37,7 +37,7 @@
 | TC-02-02 | Login with invalid password is rejected with an error | Functional |
 | TC-02-03 | Login with a non-existent username is rejected with an error | Functional |
 | TC-02-04 | Access token returned upon login is in JWT format | Functional |
-| TC-02-05 | JWT token expires after 24 hours | Functional |
+| TC-02-05 | JWT token expires after 1 hour | Functional |
 | TC-02-06 | Accessing protected resources with an expired token is rejected | Functional |
 | TC-02-07 | Accessing protected resources without a token is rejected | Functional |
 | TC-02-08 | No account lockout occurs after multiple failed login attempts | Functional |
