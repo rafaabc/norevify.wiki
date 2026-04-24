@@ -64,7 +64,7 @@
 | TC-03-14 | Updating a non-existent expense returns an error | Functional | Integration |
 | TC-03-15 | Existing expense can be deleted successfully | Functional | Integration |
 | TC-03-16 | Deleting a non-existent expense returns an error | Functional | Integration |
-| TC-03-17 | A user cannot access, update, or delete an expense belonging to another user | Functional | E2E |
+| TC-03-17 | A user cannot access, update, or delete an expense belonging to another user | Functional | API |
 | TC-03-18 | Monetary values are returned as stored, without any conversion or formatting | Functional | Unit |
  
 ---
@@ -103,7 +103,7 @@
 |---|---|---|
 | Unit | 33 | 61% |
 | Integration | 19 | 35% |
-| E2E | 1 | 2% |
+| API | 1 | 2% |
 | Eliminated (duplicate) | 1 | 2% |
 | **Total** | **54** | |
  
