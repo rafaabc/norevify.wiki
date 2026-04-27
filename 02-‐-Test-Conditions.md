@@ -78,7 +78,6 @@
 | TC-04-03 | Summary includes the overall total for the requested period | Functional | Integration |
 | TC-04-04 | Categories with no expenses in the period are included with a zero value | Functional | Unit |
 | TC-04-05 | Summary filtered by a single category returns only that category's total | Functional | Integration |
-| TC-04-06 | Summary filtered by multiple categories returns only those categories | Functional | E2E (future — pending UI implementation) |
 | TC-04-07 | Summary with no filter returns all categories | Functional | Integration |
 | TC-04-08 | Summary request without a year is rejected | Functional | Unit |
 | TC-04-09 | Summary request with an invalid month value is rejected | Functional | Unit |
@@ -94,12 +93,12 @@
 | US-01: User Registration | 17 | 0 | 17 |
 | US-02: User Login | 8 | 0 | 8 |
 | US-03: Register and Manage a Vehicle Expense | 18 | 0 | 18 |
-| US-04: List Expenses Summary by Period | 11 | 0 | 11 |
-| **Total** | **54** | **0** | **54** |
+| US-04: List Expenses Summary by Period | 10 | 0 | 10 |
+| **Total** | **53** | **0** | **53** |
  
 ### Test Pyramid Distribution
  
-> The 54 test conditions above represent the **design intent** (one condition per behaviour). The table below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
+> The 53 test conditions above represent the **design intent** (one condition per behaviour). The table below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
  
 | Layer | Implemented tests | % |
 |---|---|---|
@@ -108,7 +107,6 @@
 | Integration | 19 | 6% |
 | API | 40 | 14% |
 | E2E | 26 | 9% |
-| E2E (skipped — pending UI) | 1 | — |
-| **Total** | **295** | |
+| **Total** | **294** | |
  
 ---
