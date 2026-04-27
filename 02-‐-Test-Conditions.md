@@ -99,12 +99,16 @@
  
 ### Test Pyramid Distribution
  
-| Layer | Count | % |
+> The 54 test conditions above represent the **design intent** (one condition per behaviour). The table below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
+ 
+| Layer | Implemented tests | % |
 |---|---|---|
-| Unit | 33 | 61% |
-| Integration | 19 | 35% |
-| E2E | 1 | 2% |
-| Eliminated (duplicate) | 1 | 2% |
-| **Total** | **54** | |
+| Unit — backend | 100 | 34% |
+| Unit — frontend | 109 | 37% |
+| Integration | 19 | 6% |
+| API | 40 | 14% |
+| E2E | 26 | 9% |
+| E2E (skipped — pending UI) | 1 | — |
+| **Total** | **295** | |
  
 ---
