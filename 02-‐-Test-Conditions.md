@@ -102,13 +102,13 @@
 
 ```
             ┌─────────┐
-            │   E2E   │  26 tests · 9%
+            │   E2E   │  25 tests · 8%
       ┌─────┴─────────┴─────┐
-      │  Integration + API  │  59 tests · 20%
+      │  Integration + API  │  72 tests · 21%
 ┌─────┴─────────────────────┴─────┐
-│     Unit Backend + Frontend     │  209 tests · 71%
+│     Unit Backend + Frontend     │  242 tests · 71%
 └─────────────────────────────────┘
-              Total: 294 tests
+              Total: 339 tests
 ```
  
 ---
