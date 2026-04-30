@@ -1,0 +1,205 @@
+# Adapted Test Plan and Strategy  
+Based on ISO 29119-3
+
+---
+
+## 1. Epic and Overall Test Effort Estimation
+
+**N/A**  
+**Effort:** Medium
+
+---
+
+## 2. User Stories and Test Effort Estimation
+
+| Code | Description                                      | Effort |
+|------|--------------------------------------------------|--------|
+| US-01 | User Registration                               | Low    |
+| US-02 | User Login                                      | Low    |
+| US-03 | Register and manage vehicle expenses            | Medium |
+| US-04 | Expense summary by period                       | Medium |
+
+---
+
+## 3. Test Conditions and Layers
+
+### US-01: User Registration
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-01-01  | Registration with valid username and password succeeds                         | Functional |
+| TC-01-02  | Registration with an already taken username is rejected                        | Functional |
+| TC-01-03  | Proper message is shown when username is unavailable                           | Functional |
+| TC-01-04  | Registration without username is rejected                                      | Functional |
+| TC-01-05  | Registration without password is rejected                                      | Functional |
+| TC-01-06  | Duplicate username is rejected regardless of password                          | Functional |
+| TC-01-07  | Password with fewer than 8 characters is rejected                              | Functional |
+| TC-01-08  | Password with exactly 8 characters is accepted                                 | Functional |
+| TC-01-09  | Username with fewer than 3 characters is rejected                              | Functional |
+| TC-01-10  | Username with exactly 3 characters is accepted                                 | Functional |
+| TC-01-11  | Username containing spaces is rejected                                         | Functional |
+| TC-01-12  | Username with invalid special characters is rejected                           | Functional |
+| TC-01-13  | Username with letters, numbers, and underscores is accepted                    | Functional |
+| TC-01-14  | Username exceeding 50 characters is rejected                                   | Functional |
+| TC-01-15  | Username with exactly 50 characters is accepted                                | Functional |
+| TC-01-16  | Password exceeding 20 characters is rejected                                   | Functional |
+| TC-01-17  | Password with exactly 20 characters is accepted                                | Functional |
+
+---
+
+### US-02: User Login
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-02-01  | Login with valid credentials succeeds and returns a token                      | Functional |
+| TC-02-02  | Login with invalid password is rejected                                        | Functional |
+| TC-02-03  | Login with non-existent username is rejected                                   | Functional |
+| TC-02-04  | Returned token is in JWT format                                                | Functional |
+| TC-02-05  | JWT token expires after 1 hour                                                 | Functional |
+| TC-02-06  | Expired token cannot access protected resources                                | Functional |
+| TC-02-07  | Missing token cannot access protected resources                                | Functional |
+| TC-02-08  | No account lockout after multiple failed attempts                              | Functional |
+
+---
+
+### US-03: Register and Manage Vehicle Expenses
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-03-01  | Valid expense is created successfully                                          | Functional |
+| TC-03-02  | Created expense is retrievable                                                 | Functional |
+| TC-03-03  | All predefined categories are accepted                                         | Functional |
+| TC-03-04  | Invalid category is rejected                                                   | Functional |
+| TC-03-05  | Duplicate expenses are accepted                                                | Functional |
+| TC-03-06  | Fuel expense auto-calculates total correctly                                   | Functional |
+| TC-03-07  | Fuel expense without price per litre is rejected                               | Functional |
+| TC-03-08  | Fuel expense without litres is rejected                                        | Functional |
+| TC-03-09  | Future date is rejected                                                        | Functional |
+| TC-03-10  | Today's date is accepted                                                       | Functional |
+| TC-03-11  | Zero amount is rejected                                                        | Functional |
+| TC-03-12  | Negative amount is rejected                                                    | Functional |
+| TC-03-13  | Existing expense can be updated                                                | Functional |
+| TC-03-14  | Updating non-existent expense returns error                                    | Functional |
+| TC-03-15  | Existing expense can be deleted                                                | Functional |
+| TC-03-16  | Deleting non-existent expense returns error                                    | Functional |
+| TC-03-17  | User cannot access another user's expenses                                     | Functional |
+| TC-03-18  | Monetary values are returned without formatting                                | Functional |
+
+---
+
+### US-04: Expense Summary by Period
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-04-01  | Summary by year returns totals per category                                    | Functional |
+| TC-04-02  | Summary by year and month returns totals                                       | Functional |
+| TC-04-03  | Summary includes overall total                                                 | Functional |
+| TC-04-04  | Empty categories are returned with zero                                        | Functional |
+| TC-04-05  | Filter by category returns correct result                                      | Functional |
+| TC-04-07  | No filter returns all categories                                               | Functional |
+| TC-04-08  | Missing year is rejected                                                       | Functional |
+| TC-04-09  | Invalid month is rejected                                                      | Functional |
+| TC-04-10  | Future year is rejected                                                        | Functional |
+| TC-04-11  | Values returned without formatting                                             | Functional |
+
+---
+
+## 4. Exploratory Testing Missions
+
+### 4.1. Explore the User Isolation functionality  
+Using the "Follow the Data" heuristic  
+To discover whether a user can access, edit, or delete another user's expenses  
+
+---
+
+### 4.2. Explore the Authorization functionality (Expenses)  
+Using the "Opposite Approach" heuristic  
+To discover whether it is possible to access protected endpoints without JWT or with an invalid/expired token  
+
+---
+
+### 4.3. Explore the JWT Authentication functionality  
+Using the "Interruptions" heuristic  
+To discover the API behavior when the token expires during critical operations (e.g., creating or editing expenses)  
+
+---
+
+### 4.4. Explore expense creation  
+Using the "Data Type Attacks" heuristic  
+To discover how the system handles invalid values (e.g., negative values, invalid dates, nonexistent categories)  
+
+---
+
+### 4.5. Explore the Summary functionality (`/expenses/summary`)  
+Using the "Follow the Data" heuristic  
+To discover whether category totals correctly reflect the data after multiple CRUD operations  
+
+---
+
+## 5. Non-Functional Testing
+
+| Type | Test | Expected Result | Status
+|------|------|----------------|--------|
+| Performance (backend)| Evaluate whether the user registration process works within the appropriate timeframe when 100 users connect simultaneously with tools like k6 | 95th percentile less than 100 ms| TBD            |
+| Performance (frontend)  | Evaluate whether the dashboard page/components render within the appropriate timeframe with tools like Lighthouse| The dashboard renders in a timeframe of <= 3s  |TBD
+| Accessibility | Evaluate whether the home page has critical issues regarding WCAG  | No critical issues afte running the axe devtools  |TBD
+
+
+---
+
+## 6. Test Automation
+
+### Test Summary
+
+| User Story | Functional | Non-Functional | Total |
+|------------|------------|----------------|--------|
+| US-01      | 17         | 0              | 17     |
+| US-02      | 8          | 0              | 8      |
+| US-03      | 18         | 0              | 18     |
+| US-04      | 10         | 0              | 10     |
+| **Total**  | **53**     | **0**          | **53** |
+
+---
+
+### Test Pyramid Distribution
+ 
+> The 53 test conditions above represent the **design intent** (one condition per behaviour). The diagram below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
+
+```
+            ┌─────────┐
+            │   E2E   │  25 tests · 8%
+      ┌─────┴─────────┴─────┐
+      │  Integration + API  │  72 tests · 21%
+┌─────┴─────────────────────┴─────┐
+│     Unit Backend + Frontend     │  242 tests · 71%
+└─────────────────────────────────┘
+              Total: 339 tests
+```
+ 
+---
+
+## 7. Test Data Mapping
+
+| Data / Scenario                       | Owner  | Status      |
+|---------------------------------------|--------|-------------|
+| Valid registration cases (multiple)   | Rafael | Implemented |
+| Invalid registration cases (validations)| Rafael | Implemented |
+| Valid login flow (primary user)       | Rafael | Implemented |
+| Expenses seed data for summary tests  | Rafael | Implemented |
+| Valid expense payloads (fuel & non-fuel)| Rafael | Implemented |
+| Invalid expense cases (validations)   | Rafael | Implemented |
+
+---
+
+## 8. Known Defects
+
+| ID | Description                                                                 | Layer              |
+|----|------------------------------------------------------------------------------|--------------------|
+| 1  | Success message does not disappear automatically                            | Frontend           |
+| 2  | Incorrect error message for invalid password                                | Backend / Frontend |
+| 3  | "Create Expense" button enabled without category                            | Frontend           |
+| 4  | Session expired banner does not disappear                                   | Frontend           |
+| 5  | Expense table columns misaligned                                            | Frontend           |
+| 6  | Deprecated "description" column still visible                               | Frontend           |
+
+---
