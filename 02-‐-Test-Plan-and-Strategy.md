@@ -102,6 +102,17 @@ Based on ISO 29119-3
 | TC-04-10  | Future year is rejected                                                        | Functional |
 | TC-04-11  | Values returned without formatting                                             | Functional |
 
+
+### US-UI: Mobile Responsiveness
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-UI-01  | Sidebar collapses to icon-only strip (≤52 px) on mobile viewport (390×844)     | Functional |
+| TC-UI-02  | Navigation links remain accessible as icons on mobile                          | Functional |
+| TC-UI-03  | Navigating between pages via icon links works correctly on mobile              | Functional |
+| TC-UI-04  | Page does not produce horizontal overflow on mobile viewport                   | Functional |
+| TC-UI-05  | Full sidebar with text labels is shown on desktop viewport (≥1280 px)          | Functional |
+
 ---
 
 ## 4. Exploratory Testing Missions
@@ -157,7 +168,8 @@ To discover whether category totals correctly reflect the data after multiple CR
 | US-02      | 8          | 0              | 8      |
 | US-03      | 18         | 0              | 18     |
 | US-04      | 10         | 0              | 10     |
-| **Total**  | **53**     | **0**          | **53** |
+| US-UI      | 5          | 0              | 5      |
+| **Total**  | **58**     | **0**          | **58** |
 
 ---
 
@@ -167,13 +179,13 @@ To discover whether category totals correctly reflect the data after multiple CR
 
 ```
             ┌─────────┐
-            │   E2E   │  25 tests · 8%
+            │   E2E   │  30 tests · 8%
       ┌─────┴─────────┴─────┐
-      │  Integration + API  │  72 tests · 21%
+      │  Integration + API  │  72 tests · 20%
 ┌─────┴─────────────────────┴─────┐
-│     Unit Backend + Frontend     │  242 tests · 71%
+│     Unit Backend + Frontend     │  255 tests · 72%
 └─────────────────────────────────┘
-              Total: 339 tests
+              Total: 357 tests
 ```
  
 ---
@@ -199,7 +211,7 @@ To discover whether category totals correctly reflect the data after multiple CR
 | 2  | Incorrect error message for invalid password                                | Backend / Frontend |
 | 3  | "Create Expense" button enabled without category                            | Frontend           |
 | 4  | Session expired banner does not disappear                                   | Frontend           |
-| 5  | Expense table columns misaligned                                            | Frontend           |
+| 5  | Expense table columns misaligned                                            | Frontend           | Fixed — overflow-x scroll + mobile column widths (PR #25) |
 | 6  | Deprecated "description" column still visible                               | Frontend           |
 
 ---
