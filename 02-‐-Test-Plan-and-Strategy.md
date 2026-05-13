@@ -18,6 +18,7 @@ Based on ISO 29119-3
 | US-02 | User Login                                      | Low    |
 | US-03 | Register and manage vehicle expenses            | Medium |
 | US-04 | Expense summary by period                       | Medium |
+| US-05 | Change password                                 | Low    |
 
 ---
 
@@ -103,6 +104,20 @@ Based on ISO 29119-3
 | TC-04-11  | Values returned without formatting                                             | Functional |
 
 
+---
+
+### US-05: Change Password
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-05-01  | Password change with valid credentials succeeds                                | Functional |
+| TC-05-02  | Password change for non-existent username is rejected                          | Functional |
+| TC-05-03  | Password change with incorrect current password is rejected                    | Functional |
+| TC-05-04  | Password change with too-short new password is rejected                        | Functional |
+| TC-05-05  | Password change without required fields is rejected                            | Functional |
+
+---
+
 ### US-UI: Mobile Responsiveness
 
 | ID        | Test Condition                                                                 | Type       |
@@ -168,14 +183,15 @@ To discover whether category totals correctly reflect the data after multiple CR
 | US-02      | 8          | 0              | 8      |
 | US-03      | 18         | 0              | 18     |
 | US-04      | 10         | 0              | 10     |
+| US-05      | 5          | 0              | 5      |
 | US-UI      | 5          | 0              | 5      |
-| **Total**  | **58**     | **0**          | **58** |
+| **Total**  | **63**     | **0**          | **63** |
 
 ---
 
 ### Test Pyramid Distribution
  
-> The 53 test conditions above represent the **design intent** (one condition per behaviour). The diagram below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
+> The 63 test conditions above represent the **design intent** (one condition per behaviour). The diagram below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
 
 ```
             ┌─────────┐
@@ -194,12 +210,13 @@ To discover whether category totals correctly reflect the data after multiple CR
 
 | Data / Scenario                       | Owner  | Status      |
 |---------------------------------------|--------|-------------|
-| Valid registration cases (multiple)   | Rafael | Implemented |
-| Invalid registration cases (validations)| Rafael | Implemented |
-| Valid login flow (primary user)       | Rafael | Implemented |
-| Expenses seed data for summary tests  | Rafael | Implemented |
-| Valid expense payloads (fuel & non-fuel)| Rafael | Implemented |
-| Invalid expense cases (validations)   | Rafael | Implemented |
+| Valid registration cases (multiple)           | Rafael | Implemented |
+| Invalid registration cases (validations)      | Rafael | Implemented |
+| Valid login flow (primary user)               | Rafael | Implemented |
+| Expenses seed data for summary tests          | Rafael | Implemented |
+| Valid expense payloads (fuel & non-fuel)      | Rafael | Implemented |
+| Invalid expense cases (validations)           | Rafael | Implemented |
+| Change password — valid and invalid scenarios | Rafael | Implemented |
 
 ---
 

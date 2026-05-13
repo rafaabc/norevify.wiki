@@ -81,3 +81,23 @@ Welcome to the drive-ledger wiki!
 **Business Rules:**
 - BR1: At minimum, the year must be provided — month is optional
 - BR2: The API does not perform currency conversion — monetary values are returned as stored, and any formatting or conversion is a client-side responsibility
+
+---
+
+### US-05: Change Password
+
+**As a** registered user,
+**I want to** change my account password,
+**So that** I can keep my account secure if I suspect it has been compromised or wish to update my credentials.
+
+**Acceptance Criteria:**
+- [ ] AC1: The user can change their password by providing their username, current password, and a new password
+- [ ] AC2: An error message is returned if the username does not exist
+- [ ] AC3: An error message is returned if the current password is incorrect
+- [ ] AC4: An error message is returned if any required field is missing
+- [ ] AC5: A success response is returned after the password is successfully changed
+
+**Business Rules:**
+- BR1: The current password must be verified before the new password is accepted — the endpoint does not allow password reset without proof of the existing credential
+- BR2: The new password must meet the same complexity rules as registration — minimum 8 characters
+- BR3: No authentication token is required — the endpoint is public and identified by username
