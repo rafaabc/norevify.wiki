@@ -19,6 +19,7 @@ Based on ISO 29119-3
 | US-03 | Register and manage vehicle expenses            | Medium |
 | US-04 | Expense summary by period                       | Medium |
 | US-05 | Change password                                 | Low    |
+| US-06 | Password recovery via email                     | Medium |
 
 ---
 
@@ -28,7 +29,7 @@ Based on ISO 29119-3
 
 | ID        | Test Condition                                                                 | Type       |
 |-----------|---------------------------------------------------------------------------------|------------|
-| TC-01-01  | Registration with valid username and password succeeds                         | Functional |
+| TC-01-01  | Registration with valid username, email, and password succeeds                 | Functional |
 | TC-01-02  | Registration with an already taken username is rejected                        | Functional |
 | TC-01-03  | Proper message is shown when username is unavailable                           | Functional |
 | TC-01-04  | Registration without username is rejected                                      | Functional |
@@ -45,6 +46,9 @@ Based on ISO 29119-3
 | TC-01-15  | Username with exactly 50 characters is accepted                                | Functional |
 | TC-01-16  | Password exceeding 20 characters is rejected                                   | Functional |
 | TC-01-17  | Password with exactly 20 characters is accepted                                | Functional |
+| TC-01-18  | Registration with a duplicate email is rejected                                | Functional |
+| TC-01-19  | Registration without email is rejected                                         | Functional |
+| TC-01-20  | Registration with an invalid email format is rejected                          | Functional |
 
 ---
 
@@ -103,18 +107,37 @@ Based on ISO 29119-3
 | TC-04-10  | Future year is rejected                                                        | Functional |
 | TC-04-11  | Values returned without formatting                                             | Functional |
 
-
 ---
 
 ### US-05: Change Password
 
 | ID        | Test Condition                                                                 | Type       |
 |-----------|---------------------------------------------------------------------------------|------------|
-| TC-05-01  | Password change with valid credentials succeeds                                | Functional |
-| TC-05-02  | Password change for non-existent username is rejected                          | Functional |
+| TC-05-01  | Password change with valid auth token and correct current password succeeds    | Functional |
+| TC-05-02  | Password change without authentication token is rejected                       | Functional |
 | TC-05-03  | Password change with incorrect current password is rejected                    | Functional |
 | TC-05-04  | Password change with too-short new password is rejected                        | Functional |
 | TC-05-05  | Password change without required fields is rejected                            | Functional |
+
+---
+
+### US-06: Password Recovery via Email
+
+| ID        | Test Condition                                                                 | Type       |
+|-----------|---------------------------------------------------------------------------------|------------|
+| TC-06-01  | Forgot-password with a registered email triggers a reset email                 | Functional |
+| TC-06-02  | Forgot-password with an unregistered email returns the same message (no enumeration) | Functional |
+| TC-06-03  | Reset email is not sent when the email is not registered                       | Functional |
+| TC-06-04  | Reset link contains a JWT with `purpose=reset` claim                           | Functional |
+| TC-06-05  | Password reset with a valid token succeeds                                     | Functional |
+| TC-06-06  | Login with the new password succeeds after a successful reset                  | Functional |
+| TC-06-07  | Login with the old password fails after a successful reset                     | Functional |
+| TC-06-08  | Reset with an expired token is rejected                                        | Functional |
+| TC-06-09  | Reset with a token carrying the wrong purpose is rejected                      | Functional |
+| TC-06-10  | Reset with a malformed token is rejected                                       | Functional |
+| TC-06-11  | Reset without the new password field is rejected                               | Functional |
+| TC-06-12  | New password shorter than 8 characters is rejected                             | Functional |
+| TC-06-13  | New password longer than 20 characters is rejected                             | Functional |
 
 ---
 
@@ -162,6 +185,12 @@ To discover whether category totals correctly reflect the data after multiple CR
 
 ---
 
+### 4.6. Explore the Password Recovery flow  
+Using the "Follow the Data" heuristic  
+To discover whether the reset token correctly scopes access (purpose claim, expiry) and whether the old password is invalidated after a successful reset  
+
+---
+
 ## 5. Non-Functional Testing
 
 | Type | Test | Expected Result | Status
@@ -179,29 +208,30 @@ To discover whether category totals correctly reflect the data after multiple CR
 
 | User Story | Functional | Non-Functional | Total |
 |------------|------------|----------------|--------|
-| US-01      | 17         | 0              | 17     |
+| US-01      | 20         | 0              | 20     |
 | US-02      | 8          | 0              | 8      |
 | US-03      | 18         | 0              | 18     |
 | US-04      | 10         | 0              | 10     |
 | US-05      | 5          | 0              | 5      |
+| US-06      | 13         | 0              | 13     |
 | US-UI      | 5          | 0              | 5      |
-| **Total**  | **63**     | **0**          | **63** |
+| **Total**  | **79**     | **0**          | **79** |
 
 ---
 
 ### Test Pyramid Distribution
  
-> The 63 test conditions above represent the **design intent** (one condition per behaviour). The diagram below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
+> The 79 test conditions above represent the **design intent** (one condition per behaviour). The diagram below reflects **implemented tests** across all layers — each condition may generate multiple test cases, and lower layers add boundary and edge-case coverage not captured in the conditions table.
 
 ```
             ┌─────────┐
-            │   E2E   │  30 tests · 8%
+            │   E2E   │  30 tests · 7%
       ┌─────┴─────────┴─────┐
-      │  Integration + API  │  72 tests · 20%
+      │  Integration + API  │  80 tests · 18%
 ┌─────┴─────────────────────┴─────┐
-│     Unit Backend + Frontend     │  255 tests · 72%
+│     Unit Backend + Frontend     │  328 tests · 75%
 └─────────────────────────────────┘
-              Total: 357 tests
+              Total: 438 tests
 ```
  
 ---
@@ -217,6 +247,8 @@ To discover whether category totals correctly reflect the data after multiple CR
 | Valid expense payloads (fuel & non-fuel)      | Rafael | Implemented |
 | Invalid expense cases (validations)           | Rafael | Implemented |
 | Change password — valid and invalid scenarios | Rafael | Implemented |
+| Password recovery — forgot + reset cycle      | Rafael | Implemented |
+| Password recovery — forgot + reset cycle      | Rafael | Implemented |
 
 ---
 

@@ -11,17 +11,21 @@ Welcome to the drive-ledger wiki!
 **So that** I can securely store and manage my personal vehicle expense data.
 
 **Acceptance Criteria:**
-- [ ] AC1: The user can register by providing a username and password
+- [ ] AC1: The user can register by providing a username, email, and password
 - [ ] AC2: An error message is returned if the username is already taken
-- [ ] AC3: An error message is returned if any required field is missing
-- [ ] AC4: A success response is returned after successful registration
+- [ ] AC3: An error message is returned if the email is already registered
+- [ ] AC4: An error message is returned if the email format is invalid
+- [ ] AC5: An error message is returned if any required field is missing
+- [ ] AC6: A success response is returned after successful registration
 
 **Business Rules:**
 - BR1: Each username must be unique — duplicate accounts are not allowed
-- BR2: Password must contain at least 8 characters
-- BR3: Username must contain at least 3 characters
-- BR4: Username must not contain spaces or special characters — only letters, numbers, and underscores are allowed
-- BR5: Username must not exceed 50 characters
+- BR2: Each email must be unique — duplicate email addresses are not allowed
+- BR3: Email must be in a valid format (must contain @ and a valid domain)
+- BR4: Password must contain at least 8 characters
+- BR5: Username must contain at least 3 characters
+- BR6: Username must not contain spaces or special characters — only letters, numbers, and underscores are allowed
+- BR7: Username must not exceed 50 characters
 
 ---
 
@@ -91,13 +95,38 @@ Welcome to the drive-ledger wiki!
 **So that** I can keep my account secure if I suspect it has been compromised or wish to update my credentials.
 
 **Acceptance Criteria:**
-- [ ] AC1: The user can change their password by providing their username, current password, and a new password
-- [ ] AC2: An error message is returned if the username does not exist
-- [ ] AC3: An error message is returned if the current password is incorrect
-- [ ] AC4: An error message is returned if any required field is missing
-- [ ] AC5: A success response is returned after the password is successfully changed
+- [ ] AC1: The user can change their password by providing their current password and a new password
+- [ ] AC2: An error message is returned if the current password is incorrect
+- [ ] AC3: An error message is returned if any required field is missing
+- [ ] AC4: A success response is returned after the password is successfully changed
 
 **Business Rules:**
 - BR1: The current password must be verified before the new password is accepted — the endpoint does not allow password reset without proof of the existing credential
-- BR2: The new password must meet the same complexity rules as registration — minimum 8 characters
-- BR3: No authentication token is required — the endpoint is public and identified by username
+- BR2: The new password must meet the same complexity rules as registration — minimum 8 characters, maximum 20 characters
+- BR3: The endpoint requires authentication — a valid Bearer token must be present
+
+---
+
+### US-06: Password Recovery via Email
+
+**As a** registered user,
+**I want to** recover access to my account via a password-reset email,
+**So that** I can regain access even if I forgot my password, without exposing whether an email is registered.
+
+**Acceptance Criteria:**
+- [ ] AC1: The user can request a reset link by providing their email address
+- [ ] AC2: The system always returns the same response regardless of whether the email is registered (enumeration prevention)
+- [ ] AC3: If the email exists, a time-limited reset link is sent to that address
+- [ ] AC4: The reset link contains a signed JWT with `purpose=reset`
+- [ ] AC5: The user can reset their password by submitting the token from the email and a new password
+- [ ] AC6: Login with the new password succeeds after a successful reset
+- [ ] AC7: Login with the old password fails after a successful reset
+- [ ] AC8: An error is returned if the reset token is expired or malformed
+- [ ] AC9: An error is returned if the reset token has the wrong purpose
+
+**Business Rules:**
+- BR1: Reset tokens expire after 15 minutes by default (`RESET_PASSWORD_EXPIRES_IN`)
+- BR2: The forgot-password endpoint never reveals whether an email is registered
+- BR3: New password must meet the same complexity rules — minimum 8, maximum 20 characters
+- BR4: The reset token is a one-use JWT; because JWTs are stateless, a second reset requires a new forgot-password request
+- BR5: The reset email is sent via [Resend](https://resend.com) — `RESEND_API_KEY` must be set
